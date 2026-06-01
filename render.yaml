@@ -1,0 +1,26 @@
+# Render Blueprint — FastAPI ToDo API
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: fastapi-mcp-todo
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+
+# For persistent SQLite data, switch to a paid plan and add:
+#
+#   plan: starter
+#   envVars:
+#     - key: TODO_DB_PATH
+#       value: /var/data/todos.db
+#   disk:
+#     name: todo-data
+#     mountPath: /var/data
+#     sizeGB: 1
